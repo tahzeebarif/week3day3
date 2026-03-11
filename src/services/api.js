@@ -1,0 +1,24 @@
+import axios from 'axios';
+
+const BASE_URL = import.meta.env.PROD 
+  ? 'https://day-2-task-1.vercel.app' 
+  : '';
+
+const api = axios.create({
+  baseURL: BASE_URL,
+  headers: { 'Content-Type': 'application/json' },
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+export const loginUser  = (data) => api.post('/api/users/login', data);
+export const registerUser = (data) => api.post('/api/users/register', data);
+export const getMe      = () => api.get('/api/users/me');
+export const getTasks   = (params) => api.get('/api/tasks', { params });
+export const createTask = (data) => api.post('/api/tasks', data);
+export const updateTask = (id, data) => api.put(`/api/tasks/${id}`, data);
+export const deleteTask = (id) => api.delete(`/api/tasks/${id}`);
